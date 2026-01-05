@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIELD - Women Safety Emergency App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/icons/shield.ico">
+</head>
+
+<body class="light-theme">
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <h1>SHIELD</h1>
+                <span class="tagline">Women Safety Emergency App</span>
+            </div>
+            <div class="nav-controls">
+                <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="locationStatus" class="status-btn online">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>GPS Active</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Status Bar -->
+        <div class="status-bar glass">
+            <div class="status-item">
+                <i class="fas fa-user-shield"></i>
+                <div>
+                    <span class="status-label">Protection Status</span>
+                    <span class="status-value active">ACTIVE</span>
+                </div>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <span class="status-label">Last SOS</span>
+                    <span id="lastSOSTime" class="status-value">Never</span>
+                </div>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-users"></i>
+                <div>
+                    <span class="status-label">Emergency Contacts</span>
+                    <span id="contactsCount" class="status-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SOS Emergency Button -->
+        <div class="sos-section">
+            <div class="sos-container">
+                <div class="sos-header">
+                    <h2><i class="fas fa-exclamation-triangle"></i> EMERGENCY SOS</h2>
+                    <p>Press and hold for 3 seconds in emergency</p>
+                </div>
+
+                <div class="sos-button-container">
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-ring ring-2"></div>
+                    <button id="sosButton" class="sos-button">
+                        <div class="sos-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <span class="sos-text" onclick="playSOS()">SOS</span>
+                        <span class="sos-subtext">EMERGENCY ALERT</span>
+                    </button>
+                </div>
+
+                <div class="location-display glass">
+                    <i class="fas fa-map-pin"></i>
+                    <div class="location-info">
+                        <span class="location-label">Current Location</span>
+                        <span id="currentLocation" class="location-value">Fetching location...</span>
+                    </div>
+                    <button id="refreshLocation" class="refresh-btn">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+            <div class="action-grid">
+                <a href="contacts.html" class="action-card glass">
+                    <div class="action-icon contacts">
+                        <i class="fas fa-address-book"></i>
+                    </div>
+                    <h4>Emergency Contacts</h4>
+                    <p>Manage trusted contacts</p>
+                </a>
+                <a href="helplines.html" class="action-card glass">
+                    <div class="action-icon helpline">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h4>Emergency Helplines</h4>
+                    <p>National emergency numbers</p>
+                </a>
+                <a href="logs.html" class="action-card glass">
+                    <div class="action-icon logs">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h4>SOS History</h4>
+                    <p>View emergency logs</p>
+                </a>
+                <a href="about.html" class="action-card glass">
+                    <div class="action-icon info">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <h4>Safety Guide</h4>
+                    <p>Emergency instructions</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Emergency Instructions -->
+        <div class="instructions glass">
+            <h3><i class="fas fa-graduation-cap"></i> Emergency Protocol</h3>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <p>Press and hold the SOS button for 3 seconds</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <p>Your location will be sent to emergency contacts</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <p>A loud alarm will sound to alert nearby people</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <p>Check SOS history for triggered alerts</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <i class="fas fa-exclamation-circle"></i>
+                <h3>Confirm SOS Alert</h3>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to trigger the emergency SOS?</p>
+                <p class="warning">This will send your location to all emergency contacts!</p>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelSOS" class="btn-secondary">Cancel</button>
+                <button id="confirmSOS" class="btn-danger">Yes, Trigger SOS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Sound -->
+    <audio id="sosAlertSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Footer -->
+    <footer class="footer glass">
+        <p>SHIELD - Women Safety Emergency App | National Hackathon Project</p>
+        <p class="footer-note">Works completely offline • Your safety is our priority</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/sos.js"></script>
+</body>
+
+</html>

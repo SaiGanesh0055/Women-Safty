@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Helplines - SHIELD</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="light-theme">
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <div>
+                    <h1>Emergency Helplines</h1>
+                    <span class="tagline">National emergency numbers</span>
+                </div>
+            </div>
+            <div class="nav-controls">
+                <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Important Notice -->
+        <div class="notice-banner glass emergency">
+            <div class="notice-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="notice-content">
+                <h3>Emergency Numbers - Available 24/7</h3>
+                <p>These numbers work across India. Call immediately in case of emergency.</p>
+            </div>
+        </div>
+
+        <!-- National Helplines -->
+        <div class="helplines-section">
+            <h2><i class="fas fa-flag"></i> National Emergency Numbers</h2>
+
+            <div class="helpline-grid">
+                <!-- Police -->
+                <div class="helpline-card glass critical">
+                    <div class="helpline-icon">
+                        <i class="fas fa-police-badge"></i>
+                    </div>
+                    <div class="helpline-details">
+                        <h3>Police</h3>
+                        <p class="helpline-number">100</p>
+                        <p class="helpline-desc">General police emergency</p>
+                    </div>
+                    <button class="call-now-btn" data-number="100">
+                        <i class="fas fa-phone-alt"></i>
+                        Call Now
+                    </button>
+                </div>
+
+                <!-- Women Helpline -->
+                <div class="helpline-card glass emergency">
+                    <div class="helpline-icon">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <div class="helpline-details">
+                        <h3>Women Helpline</h3>
+                        <p class="helpline-number">1091</p>
+                        <p class="helpline-desc">24/7 women emergency</p>
+                    </div>
+                    <button class="call-now-btn" data-number="1091">
+                        <i class="fas fa-phone-alt"></i>
+                        Call Now
+                    </button>
+                </div>
+
+                <!-- Ambulance -->
+                <div class="helpline-card glass medical">
+                    <div class="helpline-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <div class="helpline-details">
+                        <h3>Ambulance</h3>
+                        <p class="helpline-number">102</p>
+                        <p class="helpline-desc">Medical emergency</p>
+                    </div>
+                    <button class="call-now-btn" data-number="102">
+                        <i class="fas fa-phone-alt"></i>
+                        Call Now
+                    </button>
+                </div>
+
+                <!-- Disaster Management -->
+                <div class="helpline-card glass disaster">
+                    <div class="helpline-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div class="helpline-details">
+                        <h3>Disaster Management</h3>
+                        <p class="helpline-number">108</p>
+                        <p class="helpline-desc">Multi-purpose emergency</p>
+                    </div>
+                    <button class="call-now-btn" data-number="108">
+                        <i class="fas fa-phone-alt"></i>
+                        Call Now
+                    </button>
+                </div>
+
+                <!-- Child Helpline -->
+                <div class="helpline-card glass child">
+                    <div class="helpline-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <div class="helpline-details">
+                        <h3>Child Helpline</h3>
+                        <p class="helpline-number">1098</p>
+                        <p class="helpline-desc">Child abuse & emergency</p>
+                    </div>
+                    <button class="call-now-btn" data-number="1098">
+                        <i class="fas fa-phone-alt"></i>
+                        Call Now
+                    </button>
+                </div>
+
+                <!-- Senior Citizen -->
+                <div class="helpline-card glass senior">
+                    <div class="helpline-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="helpline-details">
+                        <h3>Senior Citizen</h3>
+                        <p class="helpline-number">14567</p>
+                        <p class="helpline-desc">Elder care & support</p>
+                    </div>
+                    <button class="call-now-btn" data-number="14567">
+                        <i class="fas fa-phone-alt"></i>
+                        Call Now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- State Specific Helplines -->
+        <div class="state-helplines glass">
+            <h2><i class="fas fa-map-marker-alt"></i> State Police Control Room</h2>
+            <div class="state-grid">
+                <div class="state-card">
+                    <h4>Delhi Police</h4>
+                    <p class="state-number">011-23490110</p>
+                </div>
+                <div class="state-card">
+                    <h4>Mumbai Police</h4>
+                    <p class="state-number">022-22633333</p>
+                </div>
+                <div class="state-card">
+                    <h4>Kolkata Police</h4>
+                    <p class="state-number">033-22145678</p>
+                </div>
+                <div class="state-card">
+                    <h4>Chennai Police</h4>
+                    <p class="state-number">044-23452345</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Important Instructions -->
+        <div class="instructions glass">
+            <h3><i class="fas fa-graduation-cap"></i> When Calling Emergency</h3>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <p>Stay calm and speak clearly</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <p>Provide your exact location</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <p>Describe the emergency briefly</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <p>Don't hang up until instructed</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <p>Follow operator instructions</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer glass">
+        <p>SHIELD - National Emergency Helplines</p>
+        <p class="footer-note">Save these numbers • Share with friends and family</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOS History - SHIELD</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="light-theme">
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <div>
+                    <h1>SOS History</h1>
+                    <span class="tagline">Emergency trigger logs</span>
+                </div>
+            </div>
+            <div class="nav-controls">
+                <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="clearLogs" class="icon-btn danger" title="Clear all logs">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Stats Overview -->
+        <div class="stats-overview glass">
+            <div class="stat-card">
+                <div class="stat-icon total">
+                    <i class="fas fa-history"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Total SOS Triggers</span>
+                    <span id="totalTriggers" class="stat-value">0</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon recent">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Last Trigger</span>
+                    <span id="lastTriggerTime" class="stat-value">Never</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon location">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Locations Recorded</span>
+                    <span id="locationsRecorded" class="stat-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs Filter -->
+        <div class="filter-section glass">
+            <div class="filter-header">
+                <h3><i class="fas fa-filter"></i> Filter Logs</h3>
+                <div class="filter-controls">
+                    <select id="timeFilter" class="filter-select">
+                        <option value="all">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                    <button id="exportLogs" class="btn-secondary">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs List -->
+        <div class="logs-section">
+            <h2><i class="fas fa-list-alt"></i> Emergency Trigger Logs</h2>
+
+            <div id="logsList" class="logs-list">
+                <!-- Logs will be loaded here dynamically -->
+                <div class="empty-state glass">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>No SOS Triggers Yet</h3>
+                    <p>Your SOS trigger history will appear here</p>
+                    <p class="info-text">Each emergency trigger creates a detailed log with timestamp and location</p>
+                </div>
+            </div>
+
+            <!-- Log Template (Hidden) -->
+            <template id="logTemplate">
+                <div class="log-card glass">
+                    <div class="log-header">
+                        <div class="log-type emergency">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>SOS EMERGENCY</span>
+                        </div>
+                        <span class="log-time"></span>
+                    </div>
+                    <div class="log-body">
+                        <div class="log-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <span class="log-label">Location</span>
+                                <p class="log-location"></p>
+                            </div>
+                        </div>
+                        <div class="log-detail">
+                            <i class="fas fa-broadcast-tower"></i>
+                            <div>
+                                <span class="log-label">Coordinates</span>
+                                <p class="log-coordinates"></p>
+                            </div>
+                        </div>
+                        <div class="log-detail">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <span class="log-label">Contacts Notified</span>
+                                <p class="log-contacts"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="log-actions">
+                        <button class="view-map-btn" title="View on map">
+                            <i class="fas fa-map"></i> View Map
+                        </button>
+                        <button class="share-btn" title="Share details">
+                            <i class="fas fa-share-alt"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Export Options -->
+        <div class="export-section glass">
+            <h3><i class="fas fa-file-export"></i> Export Options</h3>
+            <div class="export-options">
+                <button id="exportPDF" class="export-btn">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>PDF Report</span>
+                </button>
+                <button id="exportCSV" class="export-btn">
+                    <i class="fas fa-file-csv"></i>
+                    <span>CSV Data</span>
+                </button>
+                <button id="exportText" class="export-btn">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Text File</span>
+                </button>
+            </div>
+            <p class="export-note">All data is stored locally on your device and never uploaded to any server.</p>
+        </div>
+
+        <!-- Map Preview (Hidden until needed) -->
+        <div id="mapPreview" class="map-preview glass hidden">
+            <div class="map-header">
+                <h3><i class="fas fa-map-marked-alt"></i> Location Map</h3>
+                <button id="closeMap" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="map-container">
+                <div id="mapDisplay" class="map-display">
+                    <!-- Simple map representation -->
+                    <div class="simple-map">
+                        <div class="map-grid">
+                            <!-- Map grid will be generated dynamically -->
+                        </div>
+                        <div class="map-marker">
+                            <i class="fas fa-map-pin"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-coordinates">
+                    <p><i class="fas fa-location-arrow"></i> <span id="mapCoords">Lat: 0, Lng: 0</span></p>
+                    <p><i class="fas fa-street-view"></i> <span id="mapAddress">Address not available</span></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer glass">
+        <p>SHIELD - SOS History & Emergency Logs</p>
+        <p class="footer-note">For legal and safety records • Keep your logs secure</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/logs.js"></script>
+</body>
+
+</html>
